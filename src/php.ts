@@ -1,8 +1,15 @@
-import {parser} from "@lezer/php"
+import {parser} from "@exercism/lezer-php"
 import {parseMixed} from "@lezer/common"
 import {html} from "@codemirror/lang-html"
 import {indentNodeProp, continuedIndent, delimitedIndent, foldNodeProp, foldInside,
         Language, LRLanguage, LanguageSupport} from "@codemirror/language"
+import {Extension} from "@codemirror/state"
+import {completeFromList} from "@codemirror/autocomplete"
+import {snippets} from "./snippets"
+import {builtins} from "./builtins"
+import {localCompletionSource, ifBareName} from "./complete"
+
+export {snippets, builtins, localCompletionSource}
 
 /// A language provider based on the [Lezer PHP
 /// parser](https://code.haverbeke.berlin/lezer/php), extended with
@@ -39,7 +46,9 @@ export const phpLanguage = LRLanguage.define({
   }
 })
 
-/// PHP language support.
+/// PHP language support. Includes completion of keywords, common
+/// built-in functions and classes, [snippets](#lang-php.snippets),
+/// and the names declared in the file.
 export function php(config: {
   /// By default, the parser will treat content outside of `<?` and
   /// `?>` markers as HTML. You can pass a different language here to
@@ -50,7 +59,7 @@ export function php(config: {
   /// the document.
   plain?: boolean,
 } = {}) {
-  let support = [], base: Language | undefined
+  let support: Extension[] = [], base: Language | undefined
   if (config.baseLanguage === null) {
   } else if (config.baseLanguage) {
     base = config.baseLanguage
@@ -59,7 +68,7 @@ export function php(config: {
     support.push(htmlSupport.support)
     base = htmlSupport.language
   }
-  return new LanguageSupport(phpLanguage.configure({
+  let lang = phpLanguage.configure({
     wrap: base && parseMixed(node => {
       if (!node.type.isTop) return null
       return {
@@ -68,5 +77,10 @@ export function php(config: {
       }
     }),
     top: config.plain ? "Program" : "Template"
-  }), support)
+  })
+  support.push(
+    lang.data.of({autocomplete: ifBareName(completeFromList(snippets.concat(builtins)))}),
+    lang.data.of({autocomplete: localCompletionSource})
+  )
+  return new LanguageSupport(lang, support)
 }

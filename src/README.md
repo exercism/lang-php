@@ -19,11 +19,36 @@ we have a [code of
 conduct](http://contributor-covenant.org/version/1/1/0/) that applies
 to communication around the project.
 
+## Exercism's fork
+
+This is Exercism's fork of `@codemirror/lang-php`, published as
+`@exercism/codemirror-lang-php`. Our changes live on the `exercism`
+branch. The grammar comes from Exercism's fork of `@lezer/php`,
+`@exercism/lezer-php`, which parses a few things that are errors in the official grammar (`function from()`, `foreach ($xs as &$x)` and mixed-case
+`Class` and `Static`).
+
+The fork adds completion to `php()`:
+
+- keywords, types, and the built-in functions, classes and constants
+  that are used most often in PHP solutions
+- snippets for functions, methods, classes, loops, `if`, `switch`,
+  `match` and `try`
+- the names declared in the file: functions, classes, interfaces,
+  traits, enums, constants and imported names, and the variables in
+  scope at the cursor (parameters, locals, `foreach` and `catch`
+  variables, closure `use` variables and `$this`)
+- after `$this->`, the class's properties and methods, and after
+  `self::`, `static::`, `parent::` or a class name, its static
+  members, constants and enum cases
+
+PHP variables belong to the whole function, so a function sees only its own variables, and none of the variables at the top level of the file. An arrow
+function also sees the variables around it. Completion offers nothing inside strings and comments.
+
 ## Usage
 
 ```javascript
 import {EditorView, basicSetup} from "codemirror"
-import {php} from "@codemirror/lang-php"
+import {php} from "@exercism/codemirror-lang-php"
 
 const view = new EditorView({
   parent: document.body,
