@@ -38,7 +38,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/exercism/lang-php.git"
+    "url": "git+https://github.com/exercism/codemirror-lang-php.git"
   },
   "files": [
     "dist",
@@ -46,9 +46,9 @@
     "README.md",
     "CHANGELOG.md"
   ],
-  "homepage": "https://github.com/exercism/lang-php#readme",
+  "homepage": "https://github.com/exercism/codemirror-lang-php#readme",
   "bugs": {
-    "url": "https://github.com/exercism/lang-php/issues"
+    "url": "https://github.com/exercism/codemirror-lang-php/issues"
   },
   "publishConfig": {
     "access": "public"
