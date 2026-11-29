@@ -44,6 +44,14 @@ The fork adds completion to `php()`:
 PHP variables belong to the whole function, so a function sees only its own variables, and none of the variables at the top level of the file. An arrow
 function also sees the variables around it. Completion offers nothing inside strings and comments.
 
+To use it, install it from npm:
+
+```
+npm install @exercism/codemirror-lang-php
+```
+
+To build and test it from a checkout, run `npm install` and then `npm test`. The install builds the package.
+
 ## Usage
 
 ```javascript

@@ -1,6 +1,6 @@
 {
   "name": "@exercism/codemirror-lang-php",
-  "version": "6.0.2",
+  "version": "1.0.0",
   "description": "PHP language support for the CodeMirror code editor, with completion, for Exercism",
   "scripts": {
     "test": "cm-runtests",
@@ -30,7 +30,7 @@
     "@codemirror/lang-html": "^6.0.0",
     "@codemirror/language": "^6.0.0",
     "@codemirror/state": "^6.0.0",
-    "@exercism/lezer-php": "file:../lezer-php",
+    "@exercism/lezer-php": "^1.0.0",
     "@lezer/common": "^1.0.0"
   },
   "devDependencies": {
@@ -38,6 +38,19 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://code.haverbeke.berlin/codemirror/lang-php.git"
+    "url": "git+https://github.com/exercism/lang-php.git"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "homepage": "https://github.com/exercism/lang-php#readme",
+  "bugs": {
+    "url": "https://github.com/exercism/lang-php/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
