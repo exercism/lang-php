@@ -1,3 +1,10 @@
+## 1.0.0
+
+This is Exercism's first release of the package, published as
+`@exercism/codemirror-lang-php`. It adds completion of keywords, built-ins,
+snippets, the names declared in the file and class members, and uses Exercism's
+fork of the grammar, `@exercism/lezer-php`.
+
 ## 6.0.2 (2025-06-19)
 
 ### Bug fixes
